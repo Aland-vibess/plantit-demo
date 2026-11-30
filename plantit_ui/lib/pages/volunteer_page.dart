@@ -38,8 +38,8 @@ class _VolunteerPageState extends State<VolunteerPage> {
                         fontSize: 22, fontWeight: FontWeight.bold, color: forest)),
                 SizedBox(height: 20),
                 // Input fields
-                formField('Full name *', 'Your full name'),
-                formField('Email address *', 'you@example.com'),
+                formField('Full name *', 'Aland Shirzad'),
+                formField('Email address *', 'aland.shirzad@example.com'),
                 formField('Phone number *', '+964 7XX XXX XXXX'),
                 // Availability dropdown
                 Text('Availability *', style: TextStyle(fontWeight: FontWeight.w600)),
