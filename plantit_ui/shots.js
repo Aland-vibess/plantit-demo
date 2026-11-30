@@ -7,14 +7,10 @@ const { chromium } = require('playwright');
     await p.waitForTimeout(7000);
     return p;
   };
-  for (const r of ['', 'campaigns', 'register', 'donate', 'trees']) {
+  for (const r of ['', 'campaign', 'signup', 'volunteer', 'donate', 'tree', 'care', 'impact']) {
     const p = await open(r);
-    await p.screenshot({ path: 'shots/' + (r || 'home') + '.png' });
+    await p.screenshot({ path: 'shots/' + (r || 'explore') + '.png' });
     await p.close();
   }
-  const p = await open('campaigns');
-  await p.mouse.click(150, 350);
-  await p.waitForTimeout(3000);
-  await p.screenshot({ path: 'shots/campaign.png' });
   await b.close();
 })();
