@@ -1,53 +1,56 @@
 import 'package:flutter/material.dart';
-import '../widgets/plant_button.dart';
 
+// Reusable Campaign Page
 class CampaignPage extends StatelessWidget {
+  final String campaignName;
+
+  const CampaignPage({required this.campaignName});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Campaign Details'),
-        backgroundColor: Color(0xFF1E4D36),
-        foregroundColor: Colors.white,
+        title: Text(campaignName),
+        backgroundColor: Colors.lightGreen,
       ),
-      body: ListView(
-        padding: EdgeInsets.all(16),
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(20.0),
-            child: Image.asset('assets/community.png',
-                height: 200, fit: BoxFit.cover),
-          ),
-          SizedBox(height: 16),
-          Text('Greener roots for Erbil',
-              style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold)),
-          ListTile(
-            leading: Icon(Icons.calendar_month, color: Colors.green),
-            title: Text('Saturday, Nov 28 · 9:00 AM'),
-          ),
-          ListTile(
-            leading: Icon(Icons.place, color: Colors.green),
-            title: Text('Sami Abdulrahman Park, Erbil'),
-          ),
-          ListTile(
-            leading: Icon(Icons.groups, color: Colors.green),
-            title: Text('Hosted by Green Erbil Community'),
-          ),
-          SizedBox(height: 16),
-          PlantButton(
-            label: 'Volunteer',
-            onPressed: () {
-              Navigator.pushNamed(context, '/register');
-            },
-          ),
-          SizedBox(height: 10),
-          PlantButton(
-            label: 'Donate Seedlings',
-            onPressed: () {
-              Navigator.pushNamed(context, '/donate');
-            },
-          ),
-        ],
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(20.0),
+              child: Image.asset(
+                'assets/community.png',
+                width: 350,
+                height: 250,
+                fit: BoxFit.cover,
+              ),
+            ),
+            SizedBox(height: 30),
+            Text(
+              campaignName,
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 10),
+            Text(
+              'Date: Saturday, Nov 28',
+              style: TextStyle(fontSize: 18),
+            ),
+            SizedBox(height: 10),
+            Text(
+              'Location: Erbil, Iraq',
+              style: TextStyle(fontSize: 18),
+            ),
+            SizedBox(height: 30),
+            ElevatedButton(
+              onPressed: () {
+                // Go back to Campaigns
+                Navigator.pop(context);
+              },
+              child: Text('Back to Campaigns'),
+            ),
+          ],
+        ),
       ),
     );
   }

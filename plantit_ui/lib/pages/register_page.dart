@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../widgets/plant_button.dart';
 
 class RegisterPage extends StatelessWidget {
   @override
@@ -7,40 +6,48 @@ class RegisterPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('Volunteer Registration'),
-        backgroundColor: Color(0xFF1E4D36),
-        foregroundColor: Colors.white,
+        backgroundColor: Colors.lightGreen,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(24.0),
+        padding: const EdgeInsets.all(20.0),
         child: Column(
           children: [
-            Text('A few details.\nA big difference.',
-                style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold)),
-            SizedBox(height: 24),
+            Text(
+              'A few details. A big difference.',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 30),
+            // Input Fields
             TextField(
               decoration: InputDecoration(
-                labelText: 'Full name',
+                labelText: 'Full Name',
                 prefixIcon: Icon(Icons.person),
                 border: OutlineInputBorder(),
               ),
             ),
-            SizedBox(height: 16),
+            SizedBox(height: 20),
             TextField(
               decoration: InputDecoration(
-                labelText: 'Phone number',
+                labelText: 'Email',
+                prefixIcon: Icon(Icons.email),
+                border: OutlineInputBorder(),
+              ),
+            ),
+            SizedBox(height: 20),
+            TextField(
+              decoration: InputDecoration(
+                labelText: 'Phone Number',
                 prefixIcon: Icon(Icons.phone),
                 border: OutlineInputBorder(),
               ),
             ),
             SizedBox(height: 30),
-            PlantButton(
-              label: 'Confirm My Spot',
+            ElevatedButton(
               onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text("You're on the team!")),
-                );
+                // Go back to Home
                 Navigator.pop(context);
               },
+              child: Text('Register'),
             ),
           ],
         ),
