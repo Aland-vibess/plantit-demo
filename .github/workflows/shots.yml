@@ -1,0 +1,24 @@
+name: UI screenshots
+on:
+  push:
+    paths: ['plantit_ui/**', '.github/workflows/shots.yml']
+  workflow_dispatch:
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: plantit_ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter create . --platforms=web --project-name plantit_ui && rm -rf test
+      - run: flutter build web --release
+      - run: npm i playwright@1 && npx playwright install --with-deps chromium
+      - run: mkdir shots && (python3 -m http.server 8080 -d build/web &) && sleep 2 && node shots.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: plantit_ui/shots
